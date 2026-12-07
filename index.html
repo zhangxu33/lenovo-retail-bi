@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联想中国区零售经营总览 · 2024</title>
+<style>
+  :root{
+    --red:#e1251b; --red-soft:#fdecea; --ink:#0f172a; --ink2:#334155; --muted:#7c8899;
+    --line:#e9edf4; --bg:#f4f6fa; --card:#ffffff; --green:#12a06a; --blue:#2f6fed; --amber:#e08c14;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1360px;margin:0 auto;padding:0 20px 56px}
+  /* ---------- header ---------- */
+  header{padding:26px 0 18px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:.5px}
+  h1{font-size:21px;font-weight:600;margin:0;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .actions{display:flex;gap:8px;align-items:center}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink2);padding:8px 14px;border-radius:9px;font-size:13px;cursor:pointer;transition:.16s;white-space:nowrap}
+  .btn:hover{border-color:#cfd8e6;color:var(--ink)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.primary:hover{background:#c81f16}
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:6px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tab{padding:11px 16px;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.16s}
+  .tab:hover{color:var(--ink2)}
+  .tab.on{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+  /* ---------- layout ---------- */
+  .panel{display:none;padding-top:20px;animation:fade .25s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:14px}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .cols-2{grid-template-columns:1.45fr 1fr}
+  .cols-2b{grid-template-columns:1fr 1fr}
+  .cols-3{grid-template-columns:1fr 1fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+  .card h3{margin:0;font-size:14px;font-weight:600;letter-spacing:.2px}
+  .card .hint{color:var(--muted);font-size:12px;margin-top:3px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .chart{width:100%;height:300px}
+  .chart.sm{height:250px}
+  .chart.lg{height:330px}
+  /* ---------- kpi ---------- */
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .kpi:after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(180deg,var(--red),#ff8b83)}
+  .kpi .lab{color:var(--muted);font-size:12.5px}
+  .kpi .val{font-size:26px;font-weight:650;letter-spacing:-.4px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;font-weight:500;color:var(--muted);margin-left:3px}
+  .kpi .note{color:var(--muted);font-size:11.5px;margin-top:5px}
+  /* ---------- table ---------- */
+  .tbl-wrap{max-height:392px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #f1f4f9;white-space:nowrap}
+  th{position:sticky;top:0;background:#fafbfe;color:var(--muted);font-weight:500;font-size:12px;z-index:2}
+  th.sortable{cursor:pointer;user-select:none}
+  th.sortable:hover{color:var(--ink)}
+  th .arrow{font-size:10px;opacity:.45;margin-left:3px}
+  tbody tr:hover{background:#fbfcfe}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;line-height:18px}
+  .tag.hi{background:var(--red-soft);color:var(--red)}
+  .tag.mid{background:#fff6e6;color:var(--amber)}
+  .tag.low{background:#eef2f8;color:#5b6b82}
+  .tag.g{background:#e8f7f0;color:var(--green)}
+  .tag.d{background:var(--red-soft);color:var(--red)}
+  /* ---------- drill ---------- */
+  .crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;margin:2px 0 12px}
+  .crumb{color:var(--red);cursor:pointer;padding:3px 9px;border-radius:7px;background:var(--red-soft)}
+  .crumb.cur{background:#f1f4f9;color:var(--ink);cursor:default}
+  .crumb-sep{color:#c3ccda}
+  .drillstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .drillstat div{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .drillstat b{display:block;font-size:19px;font-weight:650;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+  .drillstat span{color:var(--muted);font-size:11.5px}
+  .pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .pick button{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:8px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+  .pick button:hover{border-color:#cfd8e6}
+  .pick button.on{background:var(--red);border-color:var(--red);color:#fff}
+  /* ---------- decision ---------- */
+  .dec{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .dec-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .dec-card .row1{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .dec-card .id{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .dec-card h4{margin:0;font-size:15px;font-weight:600;flex:1}
+  .dec-card p{margin:0 0 8px;font-size:12.8px;color:var(--ink2);line-height:1.65}
+  .dec-card .kv{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .dec-card .kv b{color:var(--ink2);font-weight:500}
+  .dec-card .risk{margin-top:auto;padding:9px 11px;background:#fafbfe;border:1px dashed #e2e8f2;border-radius:9px;font-size:12px;color:#6b7a90;line-height:1.6}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  /* ---------- misc ---------- */
+  .note-card{background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .note-card ul{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:12.8px;line-height:1.8}
+  .note-card li b{color:var(--ink)}
+  footer{margin-top:34px;color:var(--muted);font-size:12px;line-height:1.9;border-top:1px solid var(--line);padding-top:16px}
+  .toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,12px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:1080px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .cols-2,.cols-2b,.cols-3{grid-template-columns:1fr}
+    .dec{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div class="brand">
+        <div class="logo">联想</div>
+        <div>
+          <h1>联想中国区零售经营总览</h1>
+          <div class="sub">2024-01-01 ~ 2024-12-31 · 15,000 笔订单 · 7 个品类 / 49 个 SKU / 12 个城市 · 数据已脱敏</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnShare">复制链接分享</button>
+        <button class="btn" id="btnTheme">对比度</button>
+        <button class="btn primary" id="btnPrint">导出 PDF</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="tab on" data-p="p1">① 经营总览</div>
+      <div class="tab" data-p="p2">② 短期销量预测</div>
+      <div class="tab" data-p="p3">③ 异常监测与归因</div>
+      <div class="tab" data-p="p4">④ 经营决策清单</div>
+    </div>
+  </header>
+
+  <!-- ============ 面板1 ============ -->
+  <section class="panel on" id="p1">
+    <div class="grid kpis">
+      <div class="kpi"><div class="lab">销售额</div><div class="val">13,929.24<small>万元</small></div><div class="note">12 个月累计</div></div>
+      <div class="kpi"><div class="lab">销量</div><div class="val">44,975<small>件</small></div><div class="note">笔均 3.0 件</div></div>
+      <div class="kpi"><div class="lab">交易笔数</div><div class="val">15,000<small>笔</small></div><div class="note">日均约 41 笔</div></div>
+      <div class="kpi"><div class="lab">消费用户数</div><div class="val">7,277<small>人</small></div><div class="note">人均 1.91 万元</div></div>
+      <div class="kpi"><div class="lab">笔均消费金额</div><div class="val">9,286.16<small>元/笔</small></div><div class="note">高客单结构</div></div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>月度销售额与销量趋势</h3><div class="hint">柱=销售额（万元）　线=销量（件）</div></div>
+        </div>
+        <div class="chart lg" id="cTrend"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h3>品类销售额占比</h3><div class="hint">全期累计，单位：万元</div></div>
+        </div>
+        <div class="chart lg" id="cCat"></div>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>城市销售额排名</h3><div class="hint">12 个城市，单位：万元</div></div>
+        </div>
+        <div class="chart" id="cCity" style="height:384px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h3>商品经营明细</h3><div class="hint">点击表头排序 · 支持关键词筛选</div></div>
+          <input id="skuSearch" placeholder="搜索商品或品类" style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;outline:none;width:170px">
+        </div>
+        <div class="tbl-wrap">
+          <table id="skuTable">
+            <thead><tr>
+              <th>商品名称</th><th>品类</th>
+              <th class="sortable" data-k="units">销量<span class="arrow">↕</span></th>
+              <th class="sortable" data-k="sales">销售额(万元)<span class="arrow">↕</span></th>
+              <th class="sortable" data-k="orders">交易笔数<span class="arrow">↕</span></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 面板2 ============ -->
+  <section class="panel" id="p2">
+    <div class="grid kpis" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi"><div class="lab">未来 7 日预测销量</div><div class="val">907<small>件</small></div><div class="note">7 品类合计</div></div>
+      <div class="kpi"><div class="lab">日均预测销量</div><div class="val">130<small>件/天</small></div><div class="note">907 ÷ 7</div></div>
+      <div class="kpi"><div class="lab">回测误差 WAPE</div><div class="val">12.83<small>%</small></div><div class="note">最近 60 日回测</div></div>
+      <div class="kpi"><div class="lab">预测方法</div><div class="val" style="font-size:19px">28 日移动平均</div><div class="note">粒度：品类 · 窗口：未来 7 日</div></div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>近 7 日实际 vs 未来 7 日预测</h3><div class="hint">柱=销量（件）　虚线=预测变化率</div></div>
+        </div>
+        <div class="chart lg" id="cFc"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h3>品类预测变化率</h3><div class="hint">绿=增长　红=下降</div></div>
+        </div>
+        <div class="chart lg" id="cRate"></div>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:14px">
+      <div class="card">
+        <div class="note-card" style="box-shadow:none;border:none;padding:0">
+          <h3>口径与边界</h3>
+          <ul>
+            <li><b>算法：</b>对每个品类取最近 28 日销量均值作为日预测值，×7 得到未来 7 日预测，不做趋势外推与季节项。</li>
+            <li><b>误差：</b>最近 60 日滚动回测 WAPE 12.83%，即平均绝对误差约占总销量的 1/8。</li>
+            <li><b>用法：</b>变化率绝对值小于 WAPE 的品类（手机 +1.14%、台式机 0.00%、显示器 -1.71%、外设 +1.88%）视为基本持平，不单独作为经营动作依据。</li>
+            <li><b>不适用：</b>数据不含库存、成本、促销与竞品信息，预测结果不能直接换算为补货量或投放预算。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>预测结果明细</h3><div class="hint">按变化率排序</div></div></div>
+        <div class="tbl-wrap" style="max-height:352px">
+          <table id="fcTable">
+            <thead><tr><th>品类</th><th class="num">近 7 日</th><th class="num">未来 7 日</th><th class="num">变化率</th><th>判断</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 面板3 ============ -->
+  <section class="panel" id="p3">
+    <div class="grid kpis" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi"><div class="lab">异常日</div><div class="val">129<small>天</small></div><div class="note">近 90 日动态基线法</div></div>
+      <div class="kpi"><div class="lab">异常明细</div><div class="val">65,601<small>行</small></div><div class="note">日期 × 类型 × 城市 × SKU</div></div>
+      <div class="kpi"><div class="lab">单日最大异动</div><div class="val">+84.67<small>%</small></div><div class="note">2024-06-29 销售额</div></div>
+      <div class="kpi"><div class="lab">结构性下降</div><div class="val">42<small>天</small></div><div class="note">四类异常中占比最高</div></div>
+    </div>
+
+    <div class="grid cols-2b" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head"><div><h3>异常类型分布</h3><div class="hint">按异常日计数，共 129 天</div></div></div>
+        <div class="chart sm" id="cType"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>品类销售额变化贡献</h3><div class="hint">129 个异常日合计，相对 28 日基线，单位：万元</div></div></div>
+        <div class="chart sm" id="cContrib"></div>
+      </div>
+    </div>
+
+    <div class="grid cols-2b" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head"><div><h3>异常日月度净变化额</h3><div class="hint">正=高于基线，负=低于基线，单位：万元</div></div></div>
+        <div class="chart sm" id="cMonthly"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>案例钻取：2024-06-29</h3><div class="hint">销售额 +84.67% · 销量 +15.82%</div></div></div>
+        <div class="crumbs" id="drillCrumbs"></div>
+        <div class="drillstat" id="drillStat"></div>
+        <div class="pick" id="drillPick"></div>
+        <div class="tbl-wrap" style="max-height:196px">
+          <table id="drillTable">
+            <thead><tr><th>明细</th><th class="num">销售额(万元)</th><th class="num">销量(件)</th><th class="num">笔数</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><div><h3>全期异常归因 Top 12</h3><div class="hint">按相对基线变化额绝对值排序，单位：万元</div></div></div>
+      <div class="tbl-wrap" style="max-height:320px">
+        <table id="attrTable">
+          <thead><tr><th>品类</th><th>城市</th><th>商品</th><th class="num">当日销售额</th><th class="num">基线销售额</th><th class="num">变化额</th><th class="num">当日销量</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 面板4 ============ -->
+  <section class="panel" id="p4">
+    <div class="filters" id="decFilters"></div>
+    <div class="dec" id="decList"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-head"><div><h3>决策清单总览</h3><div class="hint">5 项决策：高优先级 3 项、中优先级 2 项；类型覆盖增长机会、下降风险、异常机会、结构风险</div></div></div>
+      <div class="tbl-wrap" style="max-height:none">
+        <table id="decTable">
+          <thead><tr><th>编号</th><th>主题</th><th>类型</th><th>优先级</th><th>状态</th><th>观察指标</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    数据口径：销售额=订单消费金额合计；销量=购买数量合计；交易笔数=订单行数；消费用户数=去重用户ID。<br>
+    预测口径：28 日移动平均，品类粒度，最近 60 日回测 WAPE 12.83%。异常口径：当日相对前 28 日动态基线的量额变化矩阵。<br>
+    本页为静态展示版（免登录分享），数据与 FineBI Next 工程同源；用户ID 为脱敏代理键，已剥离姓名、联系方式与详细地址。
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.5.1/echarts.min.js"></script>
+<script>if(!window.echarts){document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"><\/script>');}</script>
+<script>
+const DATA = {"kpi":{"sales":13929.24,"units":44975,"orders":15000,"users":7277,"aov":9286.16},"months":[{"m":"2024-01","sales":1136.49,"units":3858.0},{"m":"2024-02","sales":1148.86,"units":3694.0},{"m":"2024-03","sales":1184.25,"units":3703.0},{"m":"2024-04","sales":1117.97,"units":3547.0},{"m":"2024-05","sales":1149.26,"units":3678.0},{"m":"2024-06","sales":1139.45,"units":3633.0},{"m":"2024-07","sales":1204.68,"units":3888.0},{"m":"2024-08","sales":1137.36,"units":3645.0},{"m":"2024-09","sales":1154.28,"units":3714.0},{"m":"2024-10","sales":1263.78,"units":4012.0},{"m":"2024-11","sales":1127.17,"units":3744.0},{"m":"2024-12","sales":1165.69,"units":3859.0}],"cities":[{"name":"杭州","sales":1221.22},{"name":"上海","sales":1216.27},{"name":"武汉","sales":1190.68},{"name":"天津","sales":1180.77},{"name":"深圳","sales":1170.68},{"name":"广州","sales":1166.84},{"name":"重庆","sales":1164.04},{"name":"成都","sales":1153.03},{"name":"北京","sales":1140.1},{"name":"南京","sales":1136.99},{"name":"西安","sales":1098.92},{"name":"苏州","sales":1089.69}],"categories":[{"name":"笔记本电脑","sales":4454.45},{"name":"台式机","sales":3164.53},{"name":"手机","sales":1977.45},{"name":"智能办公","sales":1487.65},{"name":"平板电脑","sales":1426.52},{"name":"显示器","sales":1192.83},{"name":"外设配件","sales":225.8}],"skus":[{"cat":"外设配件","name":"ThinkPad 机械键盘","units":931.0,"sales":36.15,"orders":306.0},{"cat":"外设配件","name":"ThinkPlus USB-C 扩展坞","units":917.0,"sales":53.53,"orders":302.0},{"cat":"外设配件","name":"ThinkPad 有线鼠标","units":904.0,"sales":4.32,"orders":316.0},{"cat":"外设配件","name":"ThinkVision M14 便携显示器","units":1011.0,"sales":88.6,"orders":329.0},{"cat":"外设配件","name":"联想无线静音鼠标","units":928.0,"sales":8.99,"orders":308.0},{"cat":"外设配件","name":"拯救者电竞耳机","units":889.0,"sales":21.51,"orders":294.0},{"cat":"外设配件","name":"ThinkPad 键鼠套装","units":872.0,"sales":12.71,"orders":290.0},{"cat":"台式机","name":"GeekPro 2024 设计师主机","units":1007.0,"sales":423.14,"orders":333.0},{"cat":"台式机","name":"小新一体机 24","units":882.0,"sales":342.97,"orders":288.0},{"cat":"台式机","name":"ThinkCentre M90t","units":926.0,"sales":542.47,"orders":312.0},{"cat":"台式机","name":"拯救者刃7000K 2024","units":882.0,"sales":599.46,"orders":305.0},{"cat":"台式机","name":"ThinkCentre neo P780","units":870.0,"sales":679.46,"orders":300.0},{"cat":"台式机","name":"天逸510S 台式机","units":944.0,"sales":276.04,"orders":305.0},{"cat":"台式机","name":"ThinkCentre neo S500","units":934.0,"sales":300.99,"orders":313.0},{"cat":"手机","name":"moto razr 50 折叠屏","units":947.0,"sales":461.25,"orders":313.0},{"cat":"手机","name":"moto g54","units":889.0,"sales":86.69,"orders":298.0},{"cat":"手机","name":"moto edge 50 Fusion","units":966.0,"sales":206.95,"orders":327.0},{"cat":"手机","name":"拯救者Y70 手机","units":881.0,"sales":232.43,"orders":291.0},{"cat":"手机","name":"moto edge 50 Pro","units":916.0,"sales":294.38,"orders":311.0},{"cat":"手机","name":"moto X50 Ultra","units":1078.0,"sales":629.27,"orders":337.0},{"cat":"手机","name":"moto g34","units":853.0,"sales":66.48,"orders":274.0},{"cat":"平板电脑","name":"小新Pad Plus","units":899.0,"sales":113.51,"orders":304.0},{"cat":"平板电脑","name":"YOGA Pad Pro AI元启版","units":914.0,"sales":446.44,"orders":297.0},{"cat":"平板电脑","name":"小新Pad 2024","units":896.0,"sales":96.13,"orders":306.0},{"cat":"平板电脑","name":"联想 M10 Plus 平板","units":866.0,"sales":75.88,"orders":288.0},{"cat":"平板电脑","name":"拯救者Y700 平板","units":1007.0,"sales":235.97,"orders":321.0},{"cat":"平板电脑","name":"小新Pad Pro 12.7","units":1015.0,"sales":168.24,"orders":336.0},{"cat":"平板电脑","name":"YOGA Pad Pro 平板","units":905.0,"sales":290.35,"orders":311.0},{"cat":"笔记本电脑","name":"ThinkPad X1 Carbon Gen12","units":940.0,"sales":1005.69,"orders":322.0},{"cat":"笔记本电脑","name":"拯救者Y9000P 2024","units":972.0,"sales":853.1,"orders":326.0},{"cat":"笔记本电脑","name":"ThinkPad T14p 2024","units":873.0,"sales":680.52,"orders":296.0},{"cat":"笔记本电脑","name":"YOGA Air 14s","units":837.0,"sales":570.55,"orders":291.0},{"cat":"笔记本电脑","name":"小新Pro 14 2024","units":925.0,"sales":496.87,"orders":302.0},{"cat":"笔记本电脑","name":"ThinkBook 14+ 2024","units":878.0,"sales":452.41,"orders":299.0},{"cat":"笔记本电脑","name":"ThinkPad E14 2024","units":940.0,"sales":395.31,"orders":309.0},{"cat":"智能办公","name":"联想智能门锁","units":862.0,"sales":33.6,"orders":285.0},{"cat":"智能办公","name":"ThinkPlus 智能会议平板 55英寸","units":921.0,"sales":358.11,"orders":305.0},{"cat":"智能办公","name":"ThinkPlus 无线投屏器","units":904.0,"sales":141.17,"orders":303.0},{"cat":"智能办公","name":"ThinkPlus 会议全向麦","units":902.0,"sales":61.31,"orders":303.0},{"cat":"智能办公","name":"联想激光打印机","units":929.0,"sales":117.6,"orders":301.0},{"cat":"智能办公","name":"ThinkPlus 智能会议平板 65英寸","units":841.0,"sales":573.4,"orders":272.0},{"cat":"智能办公","name":"联想智能投影仪","units":832.0,"sales":202.47,"orders":288.0},{"cat":"显示器","name":"ThinkVision P27u-20 显示器","units":923.0,"sales":234.02,"orders":313.0},{"cat":"显示器","name":"小新 27 英寸显示器","units":905.0,"sales":88.35,"orders":301.0},{"cat":"显示器","name":"ThinkVision T24i-30 显示器","units":910.0,"sales":79.63,"orders":310.0},{"cat":"显示器","name":"ThinkVision T27h-30 显示器","units":803.0,"sales":133.45,"orders":272.0},{"cat":"显示器","name":"ThinkVision P32u-20 显示器","units":929.0,"sales":453.48,"orders":317.0},{"cat":"显示器","name":"联想 L24e-30 显示器","units":1045.0,"sales":61.09,"orders":349.0},{"cat":"显示器","name":"拯救者 Y25-30 电竞显示器","units":975.0,"sales":142.82,"orders":321.0}],"forecast":[{"cat":"外设配件","last7":146.0,"next7":149.0,"rate":1.88},{"cat":"平板电脑","last7":152.0,"next7":140.0,"rate":-7.73},{"cat":"手机","last7":132.0,"next7":134.0,"rate":1.14},{"cat":"台式机","last7":130.0,"next7":130.0,"rate":0.0},{"cat":"笔记本电脑","last7":101.0,"next7":117.0,"rate":15.84},{"cat":"智能办公","last7":142.0,"next7":116.0,"rate":-18.13},{"cat":"显示器","last7":117.0,"next7":115.0,"rate":-1.71}],"anomaly":{"days":129,"rows":65601,"types":[{"name":"销售额结构性下降","days":42},{"name":"销售额结构性上升","days":36},{"name":"量额同步增长","days":29},{"name":"量额同步下降","days":22}],"contribution":[{"name":"笔记本电脑","delta":117.79},{"name":"台式机","delta":12.17},{"name":"外设配件","delta":3.43},{"name":"手机","delta":2.8},{"name":"智能办公","delta":1.96},{"name":"平板电脑","delta":-0.01},{"name":"显示器","delta":-6.49}],"monthly":[{"m":"2024-01","delta":-14.21},{"m":"2024-02","delta":50.82},{"m":"2024-03","delta":-23.25},{"m":"2024-04","delta":21.98},{"m":"2024-05","delta":6.59},{"m":"2024-06","delta":55.73},{"m":"2024-07","delta":-7.18},{"m":"2024-08","delta":-45.29},{"m":"2024-09","delta":64.59},{"m":"2024-10","delta":29.46},{"m":"2024-11","delta":41.08},{"m":"2024-12","delta":-48.65}],"case":{"date":"2024-06-29","salesUp":84.67,"unitsUp":15.82,"rows":[{"cat":"笔记本电脑","city":"深圳","sku":"ThinkPad T14p 2024","sales":39982.0,"units":4.0,"orders":1.0},{"cat":"笔记本电脑","city":"深圳","sku":"小新Pro 16 2024","sales":35664.41,"units":7.0,"orders":2.0},{"cat":"笔记本电脑","city":"苏州","sku":"小新Pro 14 2024","sales":28447.83,"units":3.0,"orders":1.0},{"cat":"笔记本电脑","city":"上海","sku":"小新Pro 16 2024","sales":26820.46,"units":5.0,"orders":2.0},{"cat":"笔记本电脑","city":"深圳","sku":"YOGA Air 14s","sales":22017.24,"units":4.0,"orders":1.0},{"cat":"台式机","city":"深圳","sku":"小新一体机 24","sales":21983.3,"units":5.0,"orders":1.0},{"cat":"笔记本电脑","city":"天津","sku":"拯救者Y9000P 2024","sales":21233.4,"units":5.0,"orders":1.0},{"cat":"笔记本电脑","city":"北京","sku":"YOGA Air 14s","sales":20158.38,"units":3.0,"orders":1.0},{"cat":"笔记本电脑","city":"南京","sku":"小新Pro 16 2024","sales":18858.75,"units":3.0,"orders":1.0},{"cat":"台式机","city":"上海","sku":"天逸510S 台式机","sales":9909.84,"units":3.0,"orders":1.0},{"cat":"笔记本电脑","city":"杭州","sku":"小新Pro 14 2024","sales":9605.84,"units":4.0,"orders":1.0},{"cat":"笔记本电脑","city":"广州","sku":"拯救者Y9000P 2024","sales":9033.22,"units":1.0,"orders":1.0},{"cat":"笔记本电脑","city":"杭州","sku":"ThinkPad T14p 2024","sales":5610.45,"units":5.0,"orders":1.0},{"cat":"外设配件","city":"重庆","sku":"联想无线静音鼠标","sales":4307.75,"units":5.0,"orders":1.0},{"cat":"台式机","city":"苏州","sku":"天逸510S 台式机","sales":4073.2,"units":5.0,"orders":1.0},{"cat":"显示器","city":"广州","sku":"小新 27 英寸显示器","sales":3946.15,"units":5.0,"orders":1.0},{"cat":"显示器","city":"天津","sku":"ThinkVision T27h-30 显示器","sales":3676.88,"units":4.0,"orders":1.0},{"cat":"手机","city":"武汉","sku":"moto edge 50 Fusion","sales":3606.35,"units":5.0,"orders":1.0},{"cat":"台式机","city":"天津","sku":"天逸510S 台式机","sales":3587.8,"units":5.0,"orders":1.0},{"cat":"外设配件","city":"杭州","sku":"联想无线静音鼠标","sales":3479.4,"units":5.0,"orders":1.0},{"cat":"智能办公","city":"广州","sku":"ThinkPlus 会议全向麦","sales":3363.65,"units":5.0,"orders":1.0},{"cat":"显示器","city":"上海","sku":"联想 L24e-30 显示器","sales":3095.52,"units":4.0,"orders":1.0},{"cat":"手机","city":"上海","sku":"moto g34","sales":3062.88,"units":4.0,"orders":1.0},{"cat":"手机","city":"南京","sku":"moto X50 Ultra","sales":2486.79,"units":3.0,"orders":1.0},{"cat":"平板电脑","city":"广州","sku":"YOGA Pad Pro 平板","sales":1922.04,"units":4.0,"orders":1.0},{"cat":"笔记本电脑","city":"重庆","sku":"小新Pro 14 2024","sales":1884.26,"units":1.0,"orders":1.0},{"cat":"手机","city":"武汉","sku":"moto razr 50 折叠屏","sales":1787.1,"units":3.0,"orders":1.0},{"cat":"平板电脑","city":"深圳","sku":"YOGA Pad Pro 平板","sales":1499.76,"units":4.0,"orders":1.0},{"cat":"智能办公","city":"上海","sku":"联想激光打印机","sales":1271.68,"units":4.0,"orders":1.0},{"cat":"显示器","city":"北京","sku":"ThinkVision P27u-20 显示器","sales":1239.5,"units":2.0,"orders":1.0},{"cat":"智能办公","city":"武汉","sku":"ThinkPlus 会议全向麦","sales":1013.67,"units":3.0,"orders":1.0},{"cat":"手机","city":"苏州","sku":"moto g34","sales":977.05,"units":1.0,"orders":1.0},{"cat":"平板电脑","city":"苏州","sku":"YOGA Pad Pro 平板","sales":798.89,"units":1.0,"orders":1.0},{"cat":"智能办公","city":"苏州","sku":"ThinkPlus 无线投屏器","sales":749.13,"units":1.0,"orders":1.0},{"cat":"显示器","city":"北京","sku":"联想 L24e-30 显示器","sales":732.41,"units":1.0,"orders":1.0},{"cat":"外设配件","city":"北京","sku":"拯救者电竞耳机","sales":618.68,"units":2.0,"orders":1.0},{"cat":"平板电脑","city":"武汉","sku":"小新Pad Plus","sales":433.82,"units":2.0,"orders":1.0},{"cat":"平板电脑","city":"成都","sku":"联想 M10 Plus 平板","sales":390.2,"units":2.0,"orders":1.0},{"cat":"台式机","city":"北京","sku":"GeekPro 2024 设计师主机","sales":387.03,"units":3.0,"orders":1.0},{"cat":"智能办公","city":"西安","sku":"联想智能投影仪","sales":330.25,"units":1.0,"orders":1.0},{"cat":"手机","city":"苏州","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"成都","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"天津","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"深圳","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"天津","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"北京","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"苏州","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"苏州","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"深圳","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"杭州","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"南京","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"北京","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"杭州","sku":"联想 M10 Plus 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"上海","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"南京","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"武汉","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"深圳","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"西安","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"北京","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"广州","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"天津","sku":"ThinkPlus 智能会议平板 55英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"南京","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"武汉","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"武汉","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"深圳","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"北京","sku":"ThinkPlus 智能会议平板 55英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"杭州","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"重庆","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"苏州","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"武汉","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"重庆","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"重庆","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"武汉","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"西安","sku":"小新Pro 14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"苏州","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"深圳","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"苏州","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"深圳","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"重庆","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"北京","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"南京","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"苏州","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"广州","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"广州","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"重庆","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"北京","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"南京","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"深圳","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"重庆","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"杭州","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"武汉","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"广州","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"南京","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"苏州","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"苏州","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"南京","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"重庆","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"杭州","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"重庆","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"南京","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"西安","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"成都","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"广州","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"上海","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"西安","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"南京","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"重庆","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"武汉","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"杭州","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"杭州","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"深圳","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"成都","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"上海","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"成都","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"天津","sku":"ThinkPad T14p 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"成都","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"广州","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"上海","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"杭州","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"北京","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"深圳","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"南京","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"西安","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"重庆","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"上海","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"西安","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"杭州","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"深圳","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"苏州","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"重庆","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"北京","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"重庆","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"广州","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"杭州","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"苏州","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"天津","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"西安","sku":"联想 M10 Plus 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"北京","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"北京","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"上海","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"广州","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"深圳","sku":"联想 M10 Plus 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"南京","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"深圳","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"苏州","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"苏州","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"杭州","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"西安","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"西安","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"北京","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"北京","sku":"联想 M10 Plus 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"深圳","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"杭州","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"武汉","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"北京","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"广州","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"深圳","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"杭州","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"杭州","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"杭州","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"武汉","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"成都","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"南京","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"深圳","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"西安","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"武汉","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"杭州","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"武汉","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"杭州","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"苏州","sku":"联想 M10 Plus 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"杭州","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"南京","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"上海","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"重庆","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"杭州","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"重庆","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"西安","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"杭州","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"西安","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"杭州","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"苏州","sku":"ThinkPad T14p 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"苏州","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"南京","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"南京","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"广州","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"苏州","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"天津","sku":"moto X50 Ultra","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"天津","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"广州","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"上海","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"西安","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"南京","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"武汉","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"苏州","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"深圳","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"广州","sku":"ThinkPad T14p 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"西安","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"天津","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"武汉","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"北京","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"天津","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"天津","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"天津","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"北京","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"广州","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"深圳","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"成都","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"武汉","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"成都","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"深圳","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"天津","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"北京","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"上海","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"北京","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"西安","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"重庆","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"成都","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"深圳","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"上海","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"苏州","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"重庆","sku":"moto X50 Ultra","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"广州","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"武汉","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"北京","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"上海","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"北京","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"重庆","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"苏州","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"北京","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"广州","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"重庆","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"南京","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"苏州","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"上海","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"重庆","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"南京","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"广州","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"杭州","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"成都","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"南京","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"广州","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"天津","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"深圳","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"深圳","sku":"moto X50 Ultra","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"南京","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"上海","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"上海","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"西安","sku":"ThinkPlus 智能会议平板 55英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"广州","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"成都","sku":"moto X50 Ultra","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"天津","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"杭州","sku":"moto X50 Ultra","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"杭州","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"西安","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"天津","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"苏州","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"南京","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"重庆","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"上海","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"广州","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"西安","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"苏州","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"北京","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"武汉","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"西安","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"西安","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"广州","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"南京","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"北京","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"深圳","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"南京","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"成都","sku":"ThinkPlus 智能会议平板 55英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"广州","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"上海","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"上海","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"上海","sku":"ThinkPad E14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"天津","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"杭州","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"上海","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"上海","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"上海","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"杭州","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"苏州","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"重庆","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"苏州","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"天津","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"成都","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"苏州","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"北京","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"南京","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"西安","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"西安","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"天津","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"重庆","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"武汉","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"深圳","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"北京","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"深圳","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"天津","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"广州","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"杭州","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"武汉","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"上海","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"上海","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"广州","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"武汉","sku":"小新Pro 14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"杭州","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"武汉","sku":"ThinkPlus 智能会议平板 55英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"深圳","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"苏州","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"苏州","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"广州","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"天津","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"深圳","sku":"ThinkPad 键鼠套装","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"南京","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"成都","sku":"小新Pro 16 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"苏州","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"南京","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"苏州","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"天津","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"杭州","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"重庆","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"广州","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"武汉","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"北京","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"广州","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"南京","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"深圳","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"武汉","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"杭州","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"上海","sku":"moto X50 Ultra","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"武汉","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"杭州","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"成都","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"西安","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"上海","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"深圳","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"天津","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"武汉","sku":"moto X50 Ultra","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"天津","sku":"ThinkCentre neo S500","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"北京","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"重庆","sku":"ThinkPlus 智能会议平板 55英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"南京","sku":"联想 M10 Plus 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"南京","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"重庆","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"南京","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"南京","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"成都","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"成都","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"北京","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"南京","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"南京","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"深圳","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"南京","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"南京","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"北京","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"天津","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"西安","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"成都","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"上海","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"西安","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"西安","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"苏州","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"杭州","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"重庆","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"苏州","sku":"ThinkPlus 智能会议平板 55英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"西安","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"重庆","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"苏州","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"广州","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"成都","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"苏州","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"成都","sku":"小新Pro 14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"北京","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"杭州","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"北京","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"成都","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"武汉","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"杭州","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"西安","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"西安","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"南京","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"武汉","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"成都","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"苏州","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"重庆","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"成都","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"深圳","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"成都","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"武汉","sku":"ThinkPad T14p 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"成都","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"杭州","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"杭州","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"成都","sku":"ThinkPad T14p 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"苏州","sku":"ThinkCentre neo P780","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"北京","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"天津","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"杭州","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"成都","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"上海","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"南京","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"重庆","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"广州","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"北京","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"杭州","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"上海","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"西安","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"北京","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"天津","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"北京","sku":"ThinkPlus 会议全向麦","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"西安","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"武汉","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"成都","sku":"ThinkVision M14 便携显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"重庆","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"杭州","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"天津","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"武汉","sku":"ThinkPad 有线鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"武汉","sku":"拯救者Y70 手机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"上海","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"重庆","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"天津","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"西安","sku":"YOGA Pad Pro AI元启版","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"成都","sku":"小新Pad 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"天津","sku":"拯救者刃7000K 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"苏州","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"重庆","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"广州","sku":"小新Pro 14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"深圳","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"天津","sku":"小新Pro 14 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"成都","sku":"ThinkVision P32u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"南京","sku":"YOGA Air 14s","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"南京","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"重庆","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"南京","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"天津","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"天津","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"西安","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"重庆","sku":"ThinkBook 14+ 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"西安","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"武汉","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"广州","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"成都","sku":"天逸510S 台式机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"西安","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"天津","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"重庆","sku":"小新一体机 24","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"成都","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"北京","sku":"联想智能投影仪","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"北京","sku":"YOGA Pad Pro 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"天津","sku":"拯救者电竞耳机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"上海","sku":"ThinkPlus 无线投屏器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"苏州","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"杭州","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"北京","sku":"moto edge 50 Fusion","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"西安","sku":"联想智能门锁","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"深圳","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"武汉","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"西安","sku":"联想 L24e-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"北京","sku":"小新 27 英寸显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"上海","sku":"ThinkPad T14p 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"重庆","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"广州","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"南京","sku":"联想无线静音鼠标","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"苏州","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"西安","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"武汉","sku":"拯救者Y9000P 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"武汉","sku":"ThinkVision P27u-20 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"重庆","sku":"小新Pad Plus","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"西安","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"成都","sku":"ThinkVision T24i-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"上海","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"杭州","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"广州","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"天津","sku":"GeekPro 2024 设计师主机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"天津","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"苏州","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"成都","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"成都","sku":"小新Pad Pro 12.7","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"杭州","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"北京","sku":"moto g34","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"武汉","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"成都","sku":"联想激光打印机","sales":0.0,"units":0.0,"orders":0.0},{"cat":"台式机","city":"上海","sku":"ThinkCentre M90t","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"成都","sku":"ThinkPlus USB-C 扩展坞","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"广州","sku":"moto g54","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"成都","sku":"moto razr 50 折叠屏","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"天津","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"笔记本电脑","city":"重庆","sku":"ThinkPad T14p 2024","sales":0.0,"units":0.0,"orders":0.0},{"cat":"外设配件","city":"重庆","sku":"ThinkPad 机械键盘","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"武汉","sku":"ThinkVision T27h-30 显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"天津","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"智能办公","city":"重庆","sku":"ThinkPlus 智能会议平板 65英寸","sales":0.0,"units":0.0,"orders":0.0},{"cat":"平板电脑","city":"深圳","sku":"拯救者Y700 平板","sales":0.0,"units":0.0,"orders":0.0},{"cat":"显示器","city":"天津","sku":"拯救者 Y25-30 电竞显示器","sales":0.0,"units":0.0,"orders":0.0},{"cat":"手机","city":"成都","sku":"moto edge 50 Pro","sales":0.0,"units":0.0,"orders":0.0}]},"attribution":[{"cat":"笔记本电脑","city":"杭州","sku":"ThinkBook 14+ 2024","sales":31.42,"delta":14.36,"units":57.0},{"cat":"笔记本电脑","city":"苏州","sku":"小新Pro 16 2024","sales":33.72,"delta":12.67,"units":47.0},{"cat":"笔记本电脑","city":"天津","sku":"ThinkPad T14p 2024","sales":8.04,"delta":-11.37,"units":26.0},{"cat":"笔记本电脑","city":"重庆","sku":"小新Pro 16 2024","sales":26.72,"delta":11.15,"units":42.0},{"cat":"笔记本电脑","city":"杭州","sku":"小新Pro 16 2024","sales":9.78,"delta":-10.95,"units":16.0},{"cat":"笔记本电脑","city":"天津","sku":"ThinkBook 14+ 2024","sales":25.91,"delta":8.48,"units":45.0},{"cat":"台式机","city":"杭州","sku":"ThinkCentre M90t","sales":16.51,"delta":8.21,"units":54.0},{"cat":"笔记本电脑","city":"广州","sku":"ThinkPad T14p 2024","sales":21.04,"delta":8.13,"units":40.0},{"cat":"笔记本电脑","city":"苏州","sku":"ThinkBook 14+ 2024","sales":23.74,"delta":7.85,"units":36.0},{"cat":"笔记本电脑","city":"重庆","sku":"小新Pro 14 2024","sales":24.24,"delta":7.42,"units":43.0},{"cat":"笔记本电脑","city":"苏州","sku":"小新Pro 14 2024","sales":15.9,"delta":7.16,"units":31.0},{"cat":"笔记本电脑","city":"上海","sku":"YOGA Air 14s","sales":16.36,"delta":7.08,"units":35.0}]},"decisions":[{"id":"D01","theme":"放大笔记本电脑增长机会","type":"增长机会","priority":"高","evidence":"未来7日笔记本电脑预测销量117件，较近7日101件增长15.84%。","action":"提高ThinkPad、小新等核心机型曝光，并重点监测预测增长是否兑现。","metric":"笔记本电脑销量、销售额、预测偏差","cycle":"未来7日","risk":"数据缺少广告、库存和成本信息，建议先小范围验证，不直接推断投放ROI。","status":"待执行"},{"id":"D02","theme":"预警智能办公短期销量下降","type":"下降风险","priority":"高","evidence":"未来7日智能办公预测销量116件，较近7日142件下降18.13%。","action":"检查智能会议平板、激光打印机等核心SKU动销和价格带变化，制定保守补量方案并持续观察。","metric":"智能办公销量、交易笔数、客单价","cycle":"未来7日","risk":"缺少促销和库存变量，下降预测仅作为预警，不作为确定性结论。","status":"待核查"},{"id":"D03","theme":"预警平板电脑短期销量下降","type":"下降风险","priority":"中","evidence":"未来7日平板电脑预测销量140件，较近7日152件下降7.73%。","action":"关注小新Pad、YOGA Pad等主力机型的日度变化，优先排查需求回落而非直接扩大投入。","metric":"平板电脑销量、商品动销、日度变化率","cycle":"未来7日","risk":"预测误差WAPE为12.83%，变化幅度接近误差区间，应以持续监测为主。","status":"持续观察"},{"id":"D04","theme":"验证结构性销售额增长","type":"异常机会","priority":"高","evidence":"2024-06-29销售额较28日基线上升84.67%，销量仅上升15.82%；主要路径为笔记本电脑→深圳（当日该品类销售额最高城市，15台、9.77万元，客单价约6,500元）→小新Pro 16 2024（7台、3.57万元，单价约5,100元，当地销量第一机型），说明当天以主流机型冲量叠加少量高配机型成交，客单价被结构性抬高。","action":"复核当天机型结构是否可复制：小新Pro 16 2024的7台成交量在后续7日能否延续，高配机型是否只是单日偶发订单。","metric":"销售额变化额、客单价、笔记本电脑城市贡献","cycle":"案例复盘","risk":"归因表示数据贡献和结构关联，不直接证明因果关系。","status":"待复盘"},{"id":"D05","theme":"降低销售额品类集中风险","type":"结构风险","priority":"中","evidence":"笔记本电脑与台式机合计贡献全年54.70%的销售额。","action":"保持高价值品类优势，同时培养手机、显示器和外设配件等稳定增长商品。","metric":"品类销售额占比、非核心品类增长率","cycle":"月度","risk":"集中度高不等于经营失败，应结合利润与库存进一步判断；当前数据不含这些字段。","status":"规划中"}]};
+
+const fmt = (n,d=0)=> n==null?'-':Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const RED='#e1251b', BLUE='#2f6fed', GREEN='#12a06a', AMBER='#e08c14';
+const AXIS={axisLine:{lineStyle:{color:'#e6ebf3'}},axisTick:{show:false},axisLabel:{color:'#7c8899',fontSize:11.5},splitLine:{lineStyle:{color:'#f1f4f9'}}};
+const charts={};
+function mk(id,opt){
+  const el=document.getElementById(id); if(!el) return;
+  const c = charts[id] || echarts.init(el,null,{renderer:'canvas'});
+  charts[id]=c; c.setOption(opt,true); return c;
+}
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
+
+/* ---------- tabs ---------- */
+function activate(id){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.p===id));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on', x.id===id));
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),30);
+}
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{ activate(t.dataset.p); history.replaceState(null,'','#'+t.dataset.p); };
+});
+
+/* ---------- toast / share / print ---------- */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800);}
+document.getElementById('btnShare').onclick=async()=>{
+  const url=location.href;
+  try{ await navigator.clipboard.writeText(url); toast('链接已复制，直接发给对方即可，无需登录'); }
+  catch(e){ toast('请手动复制地址栏链接'); }
+};
+document.getElementById('btnPrint').onclick=()=>window.print();
+document.getElementById('btnTheme').onclick=()=>{
+  document.body.style.filter = document.body.style.filter ? '' : 'contrast(1.04) saturate(1.05)';
+  toast('已切换显示对比度');
+};
+
+/* ---------- 面板1 ---------- */
+const M = DATA.months;
+mk('cTrend',{
+  grid:{left:52,right:56,top:26,bottom:34},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v,2)},
+  xAxis:{type:'category',data:M.map(d=>d.m.slice(5)+'月'),...AXIS},
+  yAxis:[
+    {type:'value',name:'万元',nameTextStyle:{color:'#9aa6b6',fontSize:11},...AXIS,splitLine:{lineStyle:{color:'#f1f4f9'}}},
+    {type:'value',name:'件',nameTextStyle:{color:'#9aa6b6',fontSize:11},...AXIS,splitLine:{show:false}}
+  ],
+  series:[
+    {name:'销售额',type:'bar',data:M.map(d=>d.sales),barWidth:16,itemStyle:{color:'rgba(225,37,27,.82)',borderRadius:[4,4,0,0]}},
+    {name:'销量',type:'line',yAxisIndex:1,data:M.map(d=>d.units),smooth:true,symbol:'circle',symbolSize:5,
+      lineStyle:{color:BLUE,width:2},itemStyle:{color:BLUE},
+      areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(47,111,237,.14)'},{offset:1,color:'rgba(47,111,237,0)'}])}}
+  ],
+  legend:{right:0,top:0,itemWidth:10,itemHeight:10,textStyle:{color:'#7c8899',fontSize:11.5}}
+});
+
+const CAT = DATA.categories;
+const catTotal = CAT.reduce((s,d)=>s+d.sales,0);
+mk('cCat',{
+  tooltip:{trigger:'item',formatter:p=>`${p.name}<br/>${fmt(p.value,2)} 万元 · ${p.percent}%`},
+  legend:{orient:'vertical',right:6,top:'middle',itemWidth:9,itemHeight:9,itemGap:11,textStyle:{color:'#6b7a90',fontSize:12},
+    formatter:n=>{const d=CAT.find(x=>x.name===n);return `${n}  ${(d.sales/catTotal*100).toFixed(1)}%`;}},
+  series:[{
+    type:'pie',radius:['46%','72%'],center:['34%','50%'],avoidLabelOverlap:true,
+    itemStyle:{borderColor:'#fff',borderWidth:2},
+    label:{show:false},labelLine:{show:false},
+    data:CAT.map((d,i)=>({name:d.name,value:d.sales,itemStyle:{color:['#e1251b','#f26b5e','#f79f8a','#2f6fed','#6d9bf5','#a7c1fa','#cfdcfb'][i]}}))
+  }]
+});
+
+const CITY = DATA.cities;
+mk('cCity',{
+  grid:{left:64,right:56,top:12,bottom:12},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v,2)+' 万元'},
+  xAxis:{type:'value',...AXIS,axisLabel:{show:false},splitLine:{show:false}},
+  yAxis:{type:'category',data:CITY.map(d=>d.name).reverse(),...AXIS,axisLabel:{color:'#4a5a70',fontSize:12}},
+  series:[{type:'bar',data:CITY.map(d=>d.sales).reverse(),barWidth:13,
+    itemStyle:{borderRadius:[0,4,4,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#f7b6ae'},{offset:1,color:'#e1251b'}])},
+    label:{show:true,position:'right',color:'#7c8899',fontSize:11,formatter:p=>fmt(p.value,0)}}]
+});
+
+/* 商品明细表 */
+const skuBody=document.querySelector('#skuTable tbody');
+let skuSort={k:'sales',asc:false}, skuQ='';
+function renderSku(){
+  const list=DATA.skus.filter(d=>(!skuQ||d.name.includes(skuQ)||d.cat.includes(skuQ)))
+    .sort((a,b)=> skuSort.asc ? a[skuSort.k]-b[skuSort.k] : b[skuSort.k]-a[skuSort.k]);
+  skuBody.innerHTML=list.map(d=>`<tr><td>${d.name}</td><td style="color:#7c8899">${d.cat}</td>
+    <td class="num">${fmt(d.units)}</td><td class="num">${fmt(d.sales,2)}</td><td class="num">${fmt(d.orders)}</td></tr>`).join('');
+}
+document.querySelectorAll('#skuTable th.sortable').forEach(th=>{
+  th.onclick=()=>{ const k=th.dataset.k; skuSort = (skuSort.k===k)?{k,asc:!skuSort.asc}:{k,asc:false}; renderSku(); };
+});
+document.getElementById('skuSearch').oninput=e=>{ skuQ=e.target.value.trim(); renderSku(); };
+renderSku();
+
+/* ---------- 面板2 ---------- */
+const FC = DATA.forecast.slice().sort((a,b)=>a.rate-b.rate);
+mk('cFc',{
+  grid:{left:48,right:56,top:44,bottom:46},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  legend:{left:0,top:0,itemWidth:10,itemHeight:10,textStyle:{color:'#7c8899',fontSize:11.5}},
+  xAxis:{type:'category',data:FC.map(d=>d.cat),...AXIS,axisLabel:{color:'#4a5a70',fontSize:11.5,interval:0,rotate:0}},
+  yAxis:[{type:'value',name:'件',nameTextStyle:{color:'#9aa6b6',fontSize:11},...AXIS},
+         {type:'value',...AXIS,splitLine:{show:false},axisLabel:{color:'#7c8899',fontSize:11.5,formatter:'{value}%'}}],
+  series:[
+    {name:'近 7 日实际',type:'bar',data:FC.map(d=>d.last7),barWidth:13,itemStyle:{color:'#c9d6ea',borderRadius:[4,4,0,0]}},
+    {name:'未来 7 日预测',type:'bar',data:FC.map(d=>d.next7),barWidth:13,itemStyle:{color:'rgba(225,37,27,.85)',borderRadius:[4,4,0,0]}},
+    {name:'预测变化率（右轴）',type:'line',yAxisIndex:1,data:FC.map(d=>d.rate),symbol:'circle',symbolSize:6,
+      lineStyle:{color:BLUE,width:2,type:'dashed'},itemStyle:{color:BLUE}}
+  ]
+});
+
+mk('cRate',{
+  grid:{left:70,right:56,top:12,bottom:16},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>v+'%'},
+  xAxis:{type:'value',...AXIS,axisLabel:{show:false},splitLine:{show:false}},
+  yAxis:{type:'category',data:FC.map(d=>d.cat),...AXIS,axisLabel:{color:'#4a5a70',fontSize:12}},
+  series:[{type:'bar',data:FC.map(d=>({value:d.rate,itemStyle:{color:d.rate>=0?GREEN:RED,borderRadius:[0,4,4,0]}})),barWidth:13,
+    label:{show:true,position:'right',fontSize:11,color:'#6b7a90',formatter:p=>(p.value>0?'+':'')+p.value+'%'}}]
+});
+
+const fcBody=document.querySelector('#fcTable tbody');
+fcBody.innerHTML=DATA.forecast.slice().sort((a,b)=>b.rate-a.rate).map(d=>{
+  const flat=Math.abs(d.rate)<12.83;
+  return `<tr><td>${d.cat}</td><td class="num">${d.last7}</td><td class="num">${d.next7}</td>
+    <td class="num" style="color:${d.rate>=0?GREEN:RED}">${d.rate>0?'+':''}${d.rate}%</td>
+    <td><span class="tag ${flat?'low':(d.rate>0?'g':'d')}">${flat?'持平区间':(d.rate>0?'增长':'下降')}</span></td></tr>`;
+}).join('');
+
+/* ---------- 面板3 ---------- */
+const T = DATA.anomaly.types;
+mk('cType',{
+  tooltip:{trigger:'item',formatter:p=>`${p.name}<br/>${p.value} 天 · ${p.percent}%`},
+  legend:{orient:'vertical',right:0,top:'middle',itemWidth:9,itemHeight:9,itemGap:12,textStyle:{color:'#6b7a90',fontSize:12},
+    formatter:n=>{const d=T.find(x=>x.name===n);return `${n}  ${d.days} 天`;}},
+  series:[{type:'pie',radius:['44%','70%'],center:['32%','50%'],itemStyle:{borderColor:'#fff',borderWidth:2},
+    label:{show:false},labelLine:{show:false},
+    data:T.map((d,i)=>({name:d.name,value:d.days,itemStyle:{color:['#e1251b','#f4796b','#2f6fed','#9db9f6'][i]}}))}]
+});
+
+const CO=DATA.anomaly.contribution.slice().sort((a,b)=>a.delta-b.delta);
+mk('cContrib',{
+  grid:{left:66,right:58,top:12,bottom:14},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v,2)+' 万元'},
+  xAxis:{type:'value',...AXIS,axisLabel:{show:false},splitLine:{show:false}},
+  yAxis:{type:'category',data:CO.map(d=>d.name),...AXIS,axisLabel:{color:'#4a5a70',fontSize:12}},
+  series:[{type:'bar',data:CO.map(d=>({value:d.delta,itemStyle:{color:d.delta>=0?GREEN:RED,borderRadius:d.delta>=0?[0,4,4,0]:[4,0,0,4]}})),barWidth:13,
+    label:{show:true,position:'right',fontSize:11,color:'#6b7a90',formatter:p=>(p.value>0?'+':'')+fmt(p.value,2)}}]
+});
+
+const AM=DATA.anomaly.monthly;
+mk('cMonthly',{
+  grid:{left:52,right:20,top:20,bottom:30},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v,2)+' 万元'},
+  xAxis:{type:'category',data:AM.map(d=>d.m.slice(5)+'月'),...AXIS},
+  yAxis:{type:'value',...AXIS},
+  series:[{type:'bar',barWidth:18,data:AM.map(d=>({value:d.delta,itemStyle:{color:d.delta>=0?GREEN:RED,borderRadius:d.delta>=0?[4,4,0,0]:[0,0,4,4]}}))}]
+});
+
+/* 钻取 */
+const CASE=DATA.anomaly.case, ROWS=CASE.rows;
+let drill={cat:null,city:null};
+function sumBy(list,key){
+  const m=new Map();
+  list.forEach(r=>{
+    const k=r[key]; const o=m.get(k)||{name:k,sales:0,units:0,orders:0};
+    o.sales+=r.sales; o.units+=r.units; o.orders+=r.orders; m.set(k,o);
+  });
+  return [...m.values()].sort((a,b)=>b.sales-a.sales);
+}
+function renderDrill(){
+  const crumbs=document.getElementById('drillCrumbs');
+  const stat=document.getElementById('drillStat');
+  const pick=document.getElementById('drillPick');
+  const tb=document.querySelector('#drillTable tbody');
+
+  let rows=ROWS;
+  if(drill.cat) rows=rows.filter(r=>r.cat===drill.cat);
+  if(drill.city) rows=rows.filter(r=>r.city===drill.city);
+
+  crumbs.innerHTML=`<span class="crumb ${drill.cat?'':'cur'}" data-l="0">全部品类</span>
+    ${drill.cat?`<span class="crumb-sep">›</span><span class="crumb ${drill.city?'':'cur'}" data-l="1">${drill.cat}</span>`:''}
+    ${drill.city?`<span class="crumb-sep">›</span><span class="crumb cur">${drill.city}</span>`:''}`;
+  crumbs.querySelectorAll('[data-l]').forEach(el=>el.onclick=()=>{
+    const l=el.dataset.l;
+    if(l==='0'){drill={cat:null,city:null};} else {drill.city=null;}
+    renderDrill();
+  });
+
+  const s=rows.reduce((a,r)=>({sales:a.sales+r.sales,units:a.units+r.units,orders:a.orders+r.orders}),{sales:0,units:0,orders:0});
+  const aov=s.units? s.sales/s.units : 0;
+  stat.innerHTML=`<div><b>${fmt(s.sales/10000,2)}</b><span>销售额（万元）</span></div>
+    <div><b>${fmt(s.units,0)}</b><span>销量（件）</span></div>
+    <div><b>${fmt(aov,0)}</b><span>件均单价（元）</span></div>`;
+
+  let level, list, label;
+  if(!drill.cat){ level='cat'; list=sumBy(rows,'cat').slice(0,6); label='按品类选择，点一下继续下钻'; }
+  else if(!drill.city){ level='city'; list=sumBy(rows,'city').slice(0,8); label='按城市选择，点一下看到具体机型'; }
+  else { level='sku'; list=sumBy(rows,'sku').slice(0,8); label='该城市当日成交机型'; }
+  pick.innerHTML=`<span style="color:#9aa6b6;font-size:12px;align-self:center;margin-right:4px">${label}</span>`+
+    list.map(d=>`<button data-v="${d.name}">${d.name}</button>`).join('');
+  pick.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(level==='cat'){drill.cat=b.dataset.v;drill.city=null;}
+    else if(level==='city'){drill.city=b.dataset.v;}
+    else {return;}
+    renderDrill();
+  });
+
+  const show = level==='cat' ? sumBy(rows,'cat').slice(0,8)
+            : level==='city' ? sumBy(rows,'city').slice(0,8)
+            : sumBy(rows,'sku').slice(0,8);
+  const maxUnitsRow = show.slice().sort((a,b)=>b.units-a.units)[0];
+  tb.innerHTML=show.map(d=>{
+    const name = level==='cat'?d.name:level==='city'?d.name:d.name;
+    const hot = (level==='sku' && maxUnitsRow && d.name===maxUnitsRow.name) ? ' <span class="tag hi">销量第一</span>' : '';
+    return `<tr><td>${name}${hot}</td><td class="num">${fmt(d.sales/10000,2)}</td>
+      <td class="num">${fmt(d.units,0)}</td><td class="num">${fmt(d.orders,0)}</td></tr>`;
+  }).join('');
+}
+drill={cat:'笔记本电脑',city:'深圳'};
+renderDrill();
+
+const AT=DATA.anomaly.attribution;
+document.querySelector('#attrTable tbody').innerHTML=AT.map(d=>`<tr>
+  <td>${d.cat}</td><td>${d.city}</td><td>${d.sku}</td>
+  <td class="num">${fmt(d.sales,2)}</td><td class="num">${fmt(d.sales-d.delta,2)}</td>
+  <td class="num" style="color:${d.delta>=0?GREEN:RED}">${d.delta>0?'+':''}${fmt(d.delta,2)}</td>
+  <td class="num">${fmt(d.units,0)}</td></tr>`).join('');
+
+/* ---------- 面板4 ---------- */
+const DEC=DATA.decisions;
+const types=['全部'].concat([...new Set(DEC.map(d=>d.type))]);
+const fbox=document.getElementById('decFilters');
+fbox.innerHTML=types.map((t,i)=>`<button data-t="${t}" class="${i===0?'on':''}">${t}${i===0?'（'+DEC.length+'）':''}</button>`).join('');
+function renderDec(type='全部'){
+  const list=DEC.filter(d=>type==='全部'||d.type===type);
+  document.getElementById('decList').innerHTML=list.map(d=>`
+    <div class="dec-card">
+      <div class="row1"><span class="id">${d.id}</span><h4>${d.theme}</h4>
+        <span class="tag ${d.type.includes('风险')?'d':'g'}">${d.type}</span>
+        <span class="tag ${d.priority==='高'?'hi':'mid'}">优先级 ${d.priority}</span>
+      </div>
+      <p>${d.evidence}</p>
+      <div class="kv">建议动作：<b>${d.action}</b></div>
+      <div class="kv">观察指标：${d.metric}　·　周期：${d.cycle}　·　状态：${d.status}</div>
+      <div class="risk">风险提示：${d.risk}</div>
+    </div>`).join('');
+}
+fbox.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  fbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); renderDec(b.dataset.t);
+});
+renderDec();
+
+document.querySelector('#decTable tbody').innerHTML=DEC.map(d=>`<tr>
+  <td>${d.id}</td><td>${d.theme}</td><td>${d.type}</td>
+  <td><span class="tag ${d.priority==='高'?'hi':'mid'}">${d.priority}</span></td>
+  <td>${d.status}</td><td style="color:#7c8899">${d.metric}</td></tr>`).join('');
+
+if(/^#p[1-4]$/.test(location.hash)){ activate(location.hash.slice(1)); }
+else { setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),60); }
+</script>
+</body>
+</html>
